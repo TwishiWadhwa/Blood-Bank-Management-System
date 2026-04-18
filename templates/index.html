@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="dashboard-hero animate-fade-in-up" id="hero-section">
+  <div class="hero-content">
+    <span class="hero-blood-icon">🩸</span>
+    <h1>Blood Bank Management System</h1>
+    <p>Manage blood donors, hospitals, and requests — helping save lives through efficient blood supply management.</p>
+  </div>
+</section>
+
+<!-- Stats Grid -->
+<section class="stats-grid stagger-children" id="stats-section">
+  <a href="/donors" class="stat-card" id="stat-donors">
+    <div class="stat-icon donors">❤️</div>
+    <div class="stat-info">
+      <h3>{{ donor_count }}</h3>
+      <p>Registered Donors</p>
+    </div>
+    <span class="stat-arrow">→</span>
+  </a>
+
+  <a href="/hospitals" class="stat-card" id="stat-hospitals">
+    <div class="stat-icon hospitals">🏥</div>
+    <div class="stat-info">
+      <h3>{{ hospital_count }}</h3>
+      <p>Partner Hospitals</p>
+    </div>
+    <span class="stat-arrow">→</span>
+  </a>
+
+  <a href="/requests" class="stat-card" id="stat-requests">
+    <div class="stat-icon requests">📋</div>
+    <div class="stat-info">
+      <h3>{{ request_count }}</h3>
+      <p>Blood Requests</p>
+    </div>
+    <span class="stat-arrow">→</span>
+  </a>
+
+  <a href="/inventory" class="stat-card" id="stat-inventory">
+    <div class="stat-icon donors">🧪</div>
+    <div class="stat-info">
+      <h3>{{ inventory_count }}</h3>
+      <p>Available Units</p>
+    </div>
+    <span class="stat-arrow">→</span>
+  </a>
+</section>
+
+<!-- Quick Actions -->
+<h2 class="section-title animate-fade-in-up">⚡ Quick Actions</h2>
+<section class="quick-actions stagger-children" id="quick-actions">
+
+  <a href="/add_donor" class="action-card donor-action" id="action-add-donor">
+    <div class="action-icon">➕</div>
+    <div class="action-text">
+      <h3>Register New Donor</h3>
+      <p>Add a blood donor to the database</p>
+    </div>
+  </a>
+
+  <a href="/add_hospital" class="action-card hospital-action" id="action-add-hospital">
+    <div class="action-icon">🏗️</div>
+    <div class="action-text">
+      <h3>Add Hospital</h3>
+      <p>Register a new hospital in the network</p>
+    </div>
+  </a>
+
+  <a href="/add_request" class="action-card request-action" id="action-add-request">
+    <div class="action-icon">📝</div>
+    <div class="action-text">
+      <h3>Create Blood Request</h3>
+      <p>Submit a new blood unit request</p>
+    </div>
+  </a>
+
+</section>
+
+{% endblock %}

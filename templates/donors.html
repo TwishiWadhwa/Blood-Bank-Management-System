@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block title %}Donors — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">❤️</span> Blood Donors</h1>
+      <p>All registered blood donors in the system</p>
+    </div>
+    <a href="/add_donor" class="btn btn-primary" id="btn-add-donor">
+      <span class="btn-icon">➕</span> Register Donor
+    </a>
+  </div>
+</div>
+
+<div class="table-container animate-fade-in-up" id="donors-table-container">
+  <div class="table-header">
+    <h2>🩸 Donor Registry <span class="table-count">{{ donors | length }} records</span></h2>
+  </div>
+
+  {% if donors | length > 0 %}
+  <table class="data-table" id="donors-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Blood Group</th>
+        <th>Phone</th>
+        <th>Last Donation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in donors %}
+      <tr>
+        <td>{{ d.donor_id }}</td>
+        <td><strong>{{ d.donor_name }}</strong></td>
+        <td>{{ d.age }}</td>
+        <td>{{ d.gender }}</td>
+        <td><span class="blood-badge">{{ d.blood_group }}</span></td>
+        <td>{{ d.phone }}</td>
+        <td>{{ d.last_donation_date or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">❤️</div>
+    <h3>No donors registered yet</h3>
+    <p>Click "Register Donor" to add the first blood donor.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Donor — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">➕</span> Register New Donor</h1>
+      <p>Fill in the details below to add a blood donor</p>
+    </div>
+    <a href="/donors" class="btn btn-secondary" id="btn-back-donors">
+      ← Back to Donors
+    </a>
+  </div>
+</div>
+
+<div class="form-card animate-fade-in-up" id="add-donor-form-card">
+  <div class="form-card-header">
+    <h2>❤️ Donor Information</h2>
+  </div>
+  <div class="form-card-body">
+    <form method="POST" id="add-donor-form">
+
+      <div class="form-group">
+        <label for="donor-name">Full Name <span class="required">*</span></label>
+        <input type="text" class="form-control" id="donor-name" name="donor_name" placeholder="Enter donor's full name" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donor-age">Age <span class="required">*</span></label>
+          <input type="number" class="form-control" id="donor-age" name="age" placeholder="e.g. 28" min="18" max="65" required>
+        </div>
+        <div class="form-group">
+          <label for="donor-gender">Gender <span class="required">*</span></label>
+          <select class="form-control" id="donor-gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donor-blood-group">Blood Group <span class="required">*</span></label>
+          <select class="form-control" id="donor-blood-group" name="blood_group" required>
+            <option value="">Select blood group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="donor-phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" class="form-control" id="donor-phone" name="phone" placeholder="e.g. 9876543210" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="donor-last-donation">Last Donation Date</label>
+        <input type="date" class="form-control" id="donor-last-donation" name="last_donation_date">
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 0.5rem;">
+        <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-donor">
+          <span class="btn-icon">💾</span> Register Donor
+        </button>
+        <a href="/donors" class="btn btn-secondary btn-lg" id="btn-cancel-donor">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}

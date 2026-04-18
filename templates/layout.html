@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blood Bank Management System — Manage donors, hospitals, and blood requests efficiently.">
+  <title>{% block title %}Blood Bank Management System{% endblock %}</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="main-navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand" id="brand-link">
+        <div class="brand-icon">🩸</div>
+        <span class="brand-text">Blood<span>Bank</span></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="navbar-links" id="navbar-links">
+        <a href="/" class="nav-link" id="nav-home">
+          <span class="nav-link-icon">🏠</span> Dashboard
+        </a>
+        <a href="/donors" class="nav-link" id="nav-donors">
+          <span class="nav-link-icon">❤️</span> Donors
+        </a>
+        <a href="/hospitals" class="nav-link" id="nav-hospitals">
+          <span class="nav-link-icon">🏥</span> Hospitals
+        </a>
+        <a href="/requests" class="nav-link" id="nav-requests">
+          <span class="nav-link-icon">📋</span> Requests
+        </a>
+        <a href="/inventory" class="nav-link" id="nav-inventory">
+          <span class="nav-link-icon">🧪</span> Inventory
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>Blood Bank Management System &mdash; Built with <span>♥</span> for saving lives.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+
+</body>
+</html>

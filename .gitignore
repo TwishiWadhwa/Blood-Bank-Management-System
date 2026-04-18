@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Database files (Don't push absolute real DB data ideally, but since they have seed info, it's ok if bloodbank.db goes, but usually SQLite is ignored. Wait, if SQLite is ignored, PythonAnywhere will run init_db() and seed_db() on first run thanks to our app logic, so ignoring it is completely fine and actually best practice to avoid merge conflicts.)
+bloodbank.db
+
+# OS generated files
+.DS_Store
+Thumbs.db

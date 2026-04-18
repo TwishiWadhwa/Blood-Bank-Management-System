@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Add Hospital — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">🏗️</span> Add Hospital</h1>
+      <p>Register a new hospital in the network</p>
+    </div>
+    <a href="/hospitals" class="btn btn-secondary" id="btn-back-hospitals">
+      ← Back to Hospitals
+    </a>
+  </div>
+</div>
+
+<div class="form-card animate-fade-in-up" id="add-hospital-form-card">
+  <div class="form-card-header">
+    <h2>🏥 Hospital Information</h2>
+  </div>
+  <div class="form-card-body">
+    <form method="POST" id="add-hospital-form">
+
+      <div class="form-group">
+        <label for="hospital-name">Hospital Name <span class="required">*</span></label>
+        <input type="text" class="form-control" id="hospital-name" name="hospital_name" placeholder="Enter hospital name" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="hospital-location">Location <span class="required">*</span></label>
+          <input type="text" class="form-control" id="hospital-location" name="location" placeholder="e.g. Indore" required>
+        </div>
+        <div class="form-group">
+          <label for="hospital-contact">Contact Number <span class="required">*</span></label>
+          <input type="tel" class="form-control" id="hospital-contact" name="contact" placeholder="e.g. 9123456780" required>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 0.5rem;">
+        <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-hospital">
+          <span class="btn-icon">💾</span> Add Hospital
+        </button>
+        <a href="/hospitals" class="btn btn-secondary btn-lg" id="btn-cancel-hospital">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}

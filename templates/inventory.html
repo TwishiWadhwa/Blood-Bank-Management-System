@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}Blood Inventory — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">🧪</span> Blood Inventory</h1>
+      <p>Available and issued blood units in the system</p>
+    </div>
+  </div>
+</div>
+
+<div class="table-container animate-fade-in-up" id="inventory-table-container">
+  <div class="table-header">
+    <h2>🧪 Blood Units <span class="table-count">{{ units | length }} records</span></h2>
+  </div>
+
+  {% if units | length > 0 %}
+  <table class="data-table" id="inventory-table">
+    <thead>
+      <tr>
+        <th>Unit ID</th>
+        <th>Blood Group</th>
+        <th>Donor</th>
+        <th>Donation Date</th>
+        <th>Expiry Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in units %}
+      <tr>
+        <td>{{ u.unit_id }}</td>
+        <td><span class="blood-badge">{{ u.blood_group }}</span></td>
+        <td><strong>{{ u.donor_name }}</strong></td>
+        <td>{{ u.donation_date or '—' }}</td>
+        <td>{{ u.expiry_date or '—' }}</td>
+        <td>
+          {% if u.status == 'Available' %}
+            <span class="status-badge status-completed">● Available</span>
+          {% elif u.status == 'Issued' %}
+            <span class="status-badge status-pending">↗ Issued</span>
+          {% else %}
+            <span class="status-badge">{{ u.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">🧪</div>
+    <h3>No blood units in inventory</h3>
+    <p>Blood units will appear here once donors contribute.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

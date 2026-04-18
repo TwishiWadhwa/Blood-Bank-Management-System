@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block title %}Blood Requests — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">📋</span> Blood Requests</h1>
+      <p>Track and manage blood unit requests from hospitals</p>
+    </div>
+    <a href="/add_request" class="btn btn-primary" id="btn-add-request">
+      <span class="btn-icon">➕</span> Create Request
+    </a>
+  </div>
+</div>
+
+<div class="table-container animate-fade-in-up" id="requests-table-container">
+  <div class="table-header">
+    <h2>📋 Blood Requests <span class="table-count">{{ requests | length }} records</span></h2>
+  </div>
+
+  {% if requests | length > 0 %}
+  <table class="data-table" id="requests-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Hospital Name</th>
+        <th>Blood Group</th>
+        <th>Units Required</th>
+        <th>Request Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in requests %}
+      <tr>
+        <td>{{ r.request_id }}</td>
+        <td><strong>{{ r.hospital_name }}</strong></td>
+        <td><span class="blood-badge">{{ r.blood_group }}</span></td>
+        <td><span class="units-badge">{{ r.units_required }} units</span></td>
+        <td>{{ r.request_date or '—' }}</td>
+        <td>
+          {% if r.status == 'Completed' %}
+            <span class="status-badge status-completed">✓ Completed</span>
+          {% elif r.status == 'Pending' %}
+            <span class="status-badge status-pending">● Pending</span>
+          {% else %}
+            <span class="status-badge">{{ r.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">📋</div>
+    <h3>No blood requests yet</h3>
+    <p>Click "Create Request" to submit a new blood request.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

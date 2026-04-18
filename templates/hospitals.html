@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}Hospitals — Blood Bank Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header animate-fade-in-up">
+  <div class="page-header-actions">
+    <div>
+      <h1><span class="header-icon">🏥</span> Hospitals</h1>
+      <p>Registered hospitals in the network</p>
+    </div>
+    <a href="/add_hospital" class="btn btn-primary" id="btn-add-hospital">
+      <span class="btn-icon">➕</span> Add Hospital
+    </a>
+  </div>
+</div>
+
+<div class="table-container animate-fade-in-up" id="hospitals-table-container">
+  <div class="table-header">
+    <h2>🏥 Hospital Directory <span class="table-count">{{ hospitals | length }} records</span></h2>
+  </div>
+
+  {% if hospitals | length > 0 %}
+  <table class="data-table" id="hospitals-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Hospital Name</th>
+        <th>Location</th>
+        <th>Contact</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in hospitals %}
+      <tr>
+        <td>{{ h.hospital_id }}</td>
+        <td><strong>{{ h.hospital_name }}</strong></td>
+        <td>{{ h.location }}</td>
+        <td>{{ h.contact }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">🏥</div>
+    <h3>No hospitals registered yet</h3>
+    <p>Click "Add Hospital" to register the first hospital.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
